@@ -1,120 +1,150 @@
 .main_container {
-    width: 70%;
-    max-height: 100vh;
-    overflow-y: scroll;
+	width: 70%;
+	max-height: 100vh;
+	overflow-y: scroll;
 }
 
 .title_journeyPack,
 .title_journeyCard {
-    font-family: barlow-eb;
-    font-size: 52px;
-    align-items: center;
-    text-align: center;
-    color: #DBDBDB;
-    width: 100%;
+	font-family: barlow-eb;
+	font-size: 52px;
+	align-items: center;
+	text-align: center;
+	color: #e0e0e0;
+	width: 100%;
+	letter-spacing: 3px;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .journeyCard {
-    width: 50%;
-    height: auto;
-    margin: auto;
+	width: 50%;
+	height: auto;
+	margin: auto;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.4));
 }
 
-.journeyPack{
-    filter: invert(1);
-}
-
-.price {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.textDesc {
-    font-family: barlow-eb;
-    font-weight: 600;
-    font-size: 2vw;
-    line-height: 43px;
-    align-items: center;
-    text-align: center;
-    color: #DBDBDB;
-}
-
-.textprice {
-    font-family: barlow-eb;
-    font-weight: 700;
-    font-size: 36px;
-    line-height: 43px;
-    display: flex;
-    align-items: center;
-    text-align: right;
-    color: #DBDBDB;
-}
-
-.coin {
-    width: 50px;
-    height: auto;
+.journeyCard:hover {
+	transform: scale(1.05);
+	filter: drop-shadow(0 0 20px rgba(231, 195, 24, 0.3));
 }
 
 .journeyPack {
-    width: 40%;
-    height: auto;
-    margin: auto;
-    fill: white;
+	filter: invert(1) drop-shadow(0 0 10px rgba(231, 195, 24, 0.4));
+}
+
+.price {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.textDesc {
+	font-family: barlow-eb;
+	font-weight: 600;
+	font-size: 2vw;
+	line-height: 43px;
+	align-items: center;
+	text-align: center;
+	color: #d4d4e8;
+}
+
+.textprice {
+	font-family: barlow-eb;
+	font-weight: 700;
+	font-size: 36px;
+	line-height: 43px;
+	display: flex;
+	align-items: center;
+	text-align: right;
+	color: #e7c318;
+	text-shadow: 0 0 10px rgba(231, 195, 24, 0.3);
+}
+
+.coin {
+	width: 50px;
+	height: auto;
+	filter: drop-shadow(0 0 6px rgba(231, 195, 24, 0.4));
+}
+
+.journeyPack {
+	width: 40%;
+	height: auto;
+	margin: auto;
+	fill: white;
 }
 
 .ButtonRetour {
-    font-family: barlow-eb;
-    font-weight: 900;
-    font-size: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 10vh;
-    background: #E7C318;
-    box-shadow: 3px 10px 15px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
+	font-family: barlow-eb;
+	font-weight: 900;
+	font-size: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 10vh;
+	background: linear-gradient(135deg, #e7c318, #b8960e);
+	box-shadow: 0 6px 25px rgba(231, 195, 24, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	color: #0a0a1a;
+	letter-spacing: 2px;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ButtonRetour:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 30px rgba(231, 195, 24, 0.5), 0 0 60px rgba(231, 195, 24, 0.2);
+	cursor: pointer;
 }
 
 .ourMoney {
-    border-radius: 5px 5px 0px 0px;
-    background-color: white;
-    color: black;
-    align-items: center;
-    justify-content: center;
-    font-family: barlow-eb;
-    font-weight: 700;
-    font-size: 48px;
-    height: 60%;
+	border-radius: 12px 12px 0px 0px;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	color: #e0e0e0;
+	align-items: center;
+	justify-content: center;
+	font-family: barlow-eb;
+	font-weight: 700;
+	font-size: 48px;
+	height: 60%;
+	border: 1px solid rgba(231, 195, 24, 0.1);
+	border-bottom: none;
 }
 
 .euroMoney {
-    background: #E7C318;
-    color: black;
-    align-items: center;
-    justify-content: center;
-    font-family: barlow-eb;
-    font-weight: 700;
-    font-size: 48px;
-    border-radius: 0px 0px 5px 5px;
+	background: linear-gradient(135deg, #e7c318, #b8960e);
+	color: #0a0a1a;
+	align-items: center;
+	justify-content: center;
+	font-family: barlow-eb;
+	font-weight: 700;
+	font-size: 48px;
+	border-radius: 0px 0px 12px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-top: none;
 }
 
 .playerMoney {
-    font-family: barlow-eb;
-    font-style: normal;
-    font-weight: 900;
-    font-size: 52px;
-    display: flex;
-    align-items: center;
-    color: #DBDBDB;
-    text-align: right;
-    justify-content: right;
-    margin-bottom: 50px;
+	font-family: barlow-eb;
+	font-style: normal;
+	font-weight: 900;
+	font-size: 52px;
+	display: flex;
+	align-items: center;
+	color: #e7c318;
+	text-align: right;
+	justify-content: right;
+	margin-bottom: 50px;
+	text-shadow: 0 0 15px rgba(231, 195, 24, 0.3);
 }
 
 .Pcoin {
-    width: 75px;
-    height: auto;
+	width: 75px;
+	height: auto;
+	filter: drop-shadow(0 0 8px rgba(231, 195, 24, 0.4));
 }

@@ -1,38 +1,60 @@
-:root{
-    --color-titlefriend: #C4C4C4;
-    --color-lightgraymenu: #575757;
-    --color-darkgraymenu: #2E2E2E;
-    --color-yellowmenu: #E7C318;
+:root {
+	--color-titlefriend: #d4d4e8;
+	--color-lightgraymenu: #1e1e35;
+	--color-darkgraymenu: #12121f;
+	--color-yellowmenu: #e7c318;
 }
 
-html{
-    background-color: var(--color-darkgraymenu);
+html {
+	background: linear-gradient(135deg, #0a0a1a 0%, #12121f 100%);
 }
 
-.divmatch{
-    height: 70%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #DBDBDB;
-    text-transform: uppercase;
-    font-family: barlow-eb;
-    font-size: 52px;
+.divmatch {
+	height: 70%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: #e0e0e0;
+	text-transform: uppercase;
+	font-family: barlow-eb;
+	font-size: 52px;
+	letter-spacing: 4px;
+	text-shadow: 0 0 20px rgba(231, 195, 24, 0.3);
+	animation: matchPulse 2s ease-in-out infinite;
 }
 
-.ButtonExit{
-    display: flex;
-    margin-left: auto;
-    margin-right: auto;
-    background: #E7C318;
-    box-shadow: 3px 10px 15px rgba(0, 0, 0, 0.25);
-    border-radius: 5px;
-    height: 10vh;
-    width: 50%;
-    justify-content: center;
-    align-items: center;
-    color: black;
-    text-transform: uppercase;
-    font-family: barlow-eb;
-    font-size: 52px;
+@keyframes matchPulse {
+	0%,
+	100% {
+		text-shadow: 0 0 20px rgba(231, 195, 24, 0.3);
+	}
+	50% {
+		text-shadow: 0 0 40px rgba(231, 195, 24, 0.6), 0 0 80px rgba(231, 195, 24, 0.2);
+	}
+}
+
+.ButtonExit {
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
+	background: linear-gradient(135deg, #e7c318, #b8960e);
+	box-shadow: 0 6px 25px rgba(231, 195, 24, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	height: 10vh;
+	width: 50%;
+	justify-content: center;
+	align-items: center;
+	color: #0a0a1a;
+	text-transform: uppercase;
+	font-family: barlow-eb;
+	font-size: 52px;
+	letter-spacing: 3px;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ButtonExit:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 30px rgba(231, 195, 24, 0.5), 0 0 60px rgba(231, 195, 24, 0.2);
+	cursor: pointer;
 }

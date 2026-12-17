@@ -1,237 +1,230 @@
-<link rel='stylesheet' href='static/css/index.css'>
 <script>
-    import Loader from '../components/loader.svelte';
-    import { user, userCardObtained } from './auth';
-    import { goto } from '$app/navigation';
-    import { onDestroy, onMount } from 'svelte';
-    import { io } from "$lib/realtime";
-    import { CanvasTexture,  Mesh,  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, WebGLRenderer, Group, Matrix4, Clock } from 'three';
-    import { OrbitControls } from '@three-ts/orbit-controls';
+	import Loader from '../components/loader.svelte';
+	import { user, userCardObtained } from './auth';
+	import { goto } from '$app/navigation';
+	import { onDestroy, onMount } from 'svelte';
+	import { io } from '$lib/realtime';
+	import {
+		CanvasTexture,
+		Mesh,
+		MeshBasicMaterial,
+		PerspectiveCamera,
+		PlaneGeometry,
+		Scene,
+		WebGLRenderer,
+		Group,
+		Matrix4,
+		Clock
+	} from 'three';
+	import { OrbitControls } from '@three-ts/orbit-controls';
 
-    var CHEST = {}
+	var CHEST = {};
 
+	var drawCardController = true;
+	var drawCardPath;
 
+	//const DISPLAY_TIME = 0;
+	const DISPLAY_TIME = 3500;
+	const TOTAL_TIME = 60000;
 
-    var drawCardController = true;
-    var drawCardPath;
+	function ShowCard(card_url) {
+		document.querySelector('#world-container')?.classList.remove('hidden');
+		var card_front = card_url ?? './static/assets/card_front.png';
+		var card_back = './static/assets/card_back.png';
 
-    //const DISPLAY_TIME = 0;
-    const DISPLAY_TIME = 3500;
-    const TOTAL_TIME = 60000;
+		var scene, camera, renderer, controls, frontcard, backcard;
 
-    function ShowCard(card_url){
-      document.querySelector("#world-container")?.classList.remove("hidden")
-      var card_front = card_url ?? "./static/assets/card_front.png"
-      var card_back = "./static/assets/card_back.png"
+		init();
+		function init() {
+			var container = document.getElementById('world');
+			container.innerHTML = '';
+			let aspectX = (window.innerHeight / 5) * 3;
+			let aspectY = (window.innerHeight / 3) * 2;
+			camera = new PerspectiveCamera(30, aspectX / aspectY, 1, 10000);
 
-      var scene,
-        camera,
-        renderer,
-        controls,
-        frontcard,
-        backcard;
+			camera.position.z = 100;
 
-      init()
-      function init() {
+			scene = new Scene();
+			renderer = new WebGLRenderer({ antialias: true, alpha: true });
 
-        var container = document.getElementById("world");
-        container.innerHTML = ""
-        let aspectX = (window.innerHeight / 5)*3
-        let aspectY =  (window.innerHeight / 3)*2
-        camera = new PerspectiveCamera(
-          30,
-          aspectX   /aspectY,
-          1,
-          10000
-        );
+			renderer.setPixelRatio(2);
+			renderer.setSize(aspectX, aspectY);
 
-        camera.position.z = 100;
+			controls = new OrbitControls(camera, renderer.domElement);
 
-        scene = new Scene();
-        renderer = new WebGLRenderer({ antialias: true, alpha: true });
+			controls.enabled = false;
 
-        renderer.setPixelRatio(2);
-        renderer.setSize( aspectX,aspectY);
+			controls.enableDamping = false;
+			controls.dampingFactor = 0.03;
+			controls.autoRotate = true;
 
-        controls = new OrbitControls(camera, renderer.domElement);
+			let rad = 1;
+			controls.minPolarAngle = 0 + rad; // radians
+			controls.maxPolarAngle = Math.PI - rad; // radians
 
-        controls.enabled = false;
+			controls.minAzimuthAngle = -Infinity; // radians
+			controls.maxAzimuthAngle = Infinity;
 
-        controls.enableDamping = false;
-        controls.dampingFactor = 0.03;
-        controls.autoRotate = true;
+			controls.enableZoom = true;
+			controls.maxDistance = 90;
+			controls.minDistance = 70;
 
-        let rad = 1;
-        controls.minPolarAngle = 0 + rad ; // radians
-        controls.maxPolarAngle = Math.PI - rad; // radians
+			controls.update();
+			container.appendChild(renderer.domElement);
 
-        controls.minAzimuthAngle = - Infinity; // radians
-        controls.maxAzimuthAngle = Infinity;
+			cardFront();
+			cardBack();
 
-        controls.enableZoom = true;
-        controls.maxDistance = 90
-        controls.minDistance = 70
+			animate();
+		}
 
-        controls.update();
-        container.appendChild(renderer.domElement);
+		function cardFront() {
+			var geometry = new PlaneGeometry(20, 30);
 
-        cardFront();
-        cardBack();
+			mapImage(card_front, (material) => {
+				frontcard = new Mesh(geometry, material);
+				scene.add(frontcard);
+			});
+		}
 
-        animate();
-      }
+		function cardBack() {
+			var geometry = new PlaneGeometry(20, 30);
 
-      function cardFront() {
-        var geometry = new PlaneGeometry(20, 30);
+			mapImage(card_back, (material) => {
+				backcard = new Mesh(geometry, material);
+				backcard.rotation.set(0, Math.PI, 0);
+				backcard.position.set(0, 0, 0);
+				scene.add(backcard);
+			});
+		}
 
-        mapImage(card_front, (material) => {
-          frontcard = new Mesh(geometry, material);
-          scene.add(frontcard);
-        })
-      }
+		function mapImage(url, cb) {
+			var img = new Image();
+			var canvas = document.createElement('canvas'),
+				ctx = canvas.getContext('2d');
 
-      function cardBack() {
-        var geometry = new PlaneGeometry(20, 30);
+			img.crossOrigin = 'anonymous';
+			img.src = url;
 
-        mapImage(card_back, (material) => {
-          backcard = new Mesh(geometry, material);
-          backcard.rotation.set(0, Math.PI, 0);
-          backcard.position.set(0,0,0)
-          scene.add(backcard);
-        })
-      }
+			img.onload = function () {
+				canvas.width = img.width;
+				canvas.height = img.height;
+				ctx.drawImage(img, 0, 0);
 
-      function mapImage(url, cb) {
-        var img = new Image
-        var canvas = document.createElement("canvas"),
-          ctx = canvas.getContext("2d")
+				var mat = new MeshBasicMaterial();
+				mat.transparent = true;
+				mat.opacity = 1;
+				mat.map = new CanvasTexture(canvas);
 
-        img.crossOrigin = "anonymous";
-        img.src = url;
+				cb(mat);
+			};
+		}
 
-        img.onload = function() {
-          canvas.width = img.width;
-          canvas.height = img.height;
-          ctx.drawImage( img, 0, 0 );
+		// @ts-ignore
+		controls.autoRotateSpeed = 75;
 
-          var mat=new MeshBasicMaterial();
-          mat.transparent = true;
-          mat.opacity = 1
-          mat.map = new CanvasTexture(canvas);
+		function animate(deltaTime) {
+			requestAnimationFrame(animate);
 
-          cb(mat)
-        }
+			// decrease controls.autoRotateSpeed to 3
+			if (controls.autoRotateSpeed > 3) {
+				controls.autoRotateSpeed -= 0.05;
+			}
+			controls.update();
+			renderer.render(scene, camera);
+		}
+		//window.addEventListener("load", init, false);
+	}
 
-      }
+	onMount(() => {
+		let idCard;
+		if ($userCardObtained == null) goto('/');
 
-    // @ts-ignore
-    controls.autoRotateSpeed = 75
+		idCard = $userCardObtained;
+		userCardObtained.set(null);
 
-    function animate(deltaTime) {
-        requestAnimationFrame(animate);
+		io.emit('getCardById', { jwt: $user.jwt, userId: $user.id, cardId: idCard }, (res) => {
+			drawCardPath = res.path;
+			drawCardController = false;
+			console.log(res.path);
+			ShowCard('http://localhost:8001/getImage/' + res.path);
+			dismissCard();
+		});
+	});
 
-        // decrease controls.autoRotateSpeed to 3
-        if(controls.autoRotateSpeed > 3){
-          controls.autoRotateSpeed -= 0.05
-        }
-        controls.update();
-        renderer.render(scene, camera);
-        
-      }
-      //window.addEventListener("load", init, false);
-    }
+	function goToMenu() {
+		goto('/');
+	}
 
-    onMount(() => {
+	var toDisplay, toMenu;
 
-      let idCard;
-      if ($userCardObtained == null)
-        goto("/")
+	function dismissCard() {
+		toDisplay = setTimeout(() => {
+			document.querySelector('.cardContainer').classList.remove('fadeDisplay');
+		}, DISPLAY_TIME);
 
-      idCard = $userCardObtained;
-      userCardObtained.set(null);
+		toMenu = setTimeout(() => {
+			goToMenu();
+		}, TOTAL_TIME);
+	}
 
-      io.emit('getCardById', {jwt:$user.jwt, userId: $user.id, cardId: idCard}, ((res) => {
-        drawCardPath = res.path
-        drawCardController = false
-        console.log(res.path)
-        ShowCard("http://51.210.104.99:8001/getImage/"+res.path)
-        dismissCard()
-      }))
-
-
-    })
-
-
-    function goToMenu() {
-
-        goto('/')
-    }
-
-
-    var toDisplay, toMenu;
-
-    function dismissCard() {
-        toDisplay = setTimeout(() => {
-            document.querySelector('.cardContainer').classList.remove("fadeDisplay")
-        }, DISPLAY_TIME);
-
-        toMenu = setTimeout(() => {
-            goToMenu()
-        }, TOTAL_TIME);
-    }
-
-    onDestroy(() => {
-        clearTimeout(toDisplay)
-        clearTimeout(toMenu)
-    })
-
+	onDestroy(() => {
+		clearTimeout(toDisplay);
+		clearTimeout(toMenu);
+	});
 </script>
 
-<link rel='stylesheet' href='static/css/collection.css'>
+<link rel="stylesheet" href="static/css/index.css" />
 
-<Loader wait={drawCardController}></Loader>
+<link rel="stylesheet" href="static/css/collection.css" />
+
+<Loader wait={drawCardController} />
 
 <!-- {#if !drawCardController} -->
 <div class="fixedSize">
-   <video src="./static/assets/pack_opening.mp4" class="absolute w-full h-full top-0 left-0 object-cover" autoplay></video>
-   <div class="cardContainer fadeDisplay">
-        <!-- <div><img src="http://51.210.104.99:8001/getImage/{drawCardPath}" ></div> -->
-        <div id="fakeContainer"></div>
-        <div id="world" ></div>
+	<video
+		src="./static/assets/pack_opening.mp4"
+		class="absolute w-full h-full top-0 left-0 object-cover"
+		autoplay
+	/>
+	<div class="cardContainer fadeDisplay">
+		<!-- <div><img src="http://localhost:8001/getImage/{drawCardPath}" ></div> -->
+		<div id="fakeContainer" />
+		<div id="world" />
 
-        <div class="flex justify-center">
-            <div on:click={goToMenu} class="buttonSave buttonDetail p-4 m-6">Valider</div>
-        </div>
-   </div>
+		<div class="flex justify-center">
+			<div on:click={goToMenu} class="buttonSave buttonDetail p-4 m-6">Valider</div>
+		</div>
+	</div>
 </div>
+
 <!-- {/if} -->
-
 <style>
-    .fixedSize {
-        position: fixed;
-        height: 100vh;
-        width: 100vw;
-        overflow: hidden;
-    }
+	.fixedSize {
+		position: fixed;
+		height: 100vh;
+		width: 100vw;
+		overflow: hidden;
+	}
 
-    .cardContainer {
-        position: absolute;
-        transition: 2s all ease-in-out;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        height: 100vh;
-        justify-content: space-evenly;
-    }
+	.cardContainer {
+		position: absolute;
+		transition: 2s all ease-in-out;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		height: 100vh;
+		justify-content: space-evenly;
+	}
 
-    img {
-        transform: translateX(-1vw);
-    }
+	img {
+		transform: translateX(-1vw);
+	}
 
-    .fadeDisplay {
-        opacity: 0;
-    }
+	.fadeDisplay {
+		opacity: 0;
+	}
 </style>

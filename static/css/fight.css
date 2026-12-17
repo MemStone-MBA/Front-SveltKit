@@ -1,298 +1,325 @@
 .backgroundsize {
-    height: 100vh;
-    background-color: #E7C318;
+	height: 100vh;
+	background: linear-gradient(135deg, #1a1520 0%, #0d0a15 100%);
 }
 
 .rightContainer {
-    background: #575757;
+	background: linear-gradient(180deg, #1e1e35 0%, #161628 100%);
+	border-left: 1px solid rgba(231, 195, 24, 0.1);
 }
 
 .MyDeck,
 .EnemyDeck {
-    width: 97%;
-    margin-left: 3%;
-    height: 20%;
-    background-color: #2E2E2E;
+	width: 97%;
+	margin-left: 3%;
+	height: 20%;
+	background: rgba(10, 10, 26, 0.8);
+	border: 1px solid rgba(231, 195, 24, 0.08);
 }
 
 .pioche {
-    background-color: #6A6A6A;
-    width: 25%;
+	background: linear-gradient(180deg, rgba(30, 30, 53, 0.9), rgba(22, 22, 40, 0.9));
+	width: 25%;
+	border: 1px solid rgba(231, 195, 24, 0.1);
 }
 
 .EnemyHand,
 .MyHand {
-    background-color: #2E2E2E;
-    flex: 1;
-    overflow: hidden;
+	background: rgba(10, 10, 26, 0.8);
+	flex: 1;
+	overflow: hidden;
+	border: 1px solid rgba(231, 195, 24, 0.05);
 }
 
 .tray {
-    height: 60%;
-    background-color: #575757;
-    width: 100%;
-    padding: 1%;
-    box-shadow: 0px -10px 12px rgba(0, 0, 0, 0.25), 0px 10px 12px rgba(0, 0, 0, 0.25);
+	height: 60%;
+	background: linear-gradient(180deg, #1a1a2e 0%, #12121f 50%, #1a1a2e 100%);
+	width: 100%;
+	padding: 1%;
+	box-shadow: 0px -10px 20px rgba(0, 0, 0, 0.4), 0px 10px 20px rgba(0, 0, 0, 0.4);
+	border-top: 1px solid rgba(231, 195, 24, 0.1);
+	border-bottom: 1px solid rgba(231, 195, 24, 0.1);
 }
 
 .cardPioche {
-    transform: rotate(90deg);
-    width: 35%;
-    height: auto;
-    display: flex;
-    margin-left: auto;
-    margin-right: auto;
-    filter: drop-shadow(4px 4px 4px rgba(0, 0, 0, 0.25))
+	transform: rotate(90deg);
+	width: 35%;
+	height: auto;
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
+	filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.5));
 }
 
 .EnemyCard {
-    transform: rotate(180deg);
-    width: auto;
-    height: auto;
+	transform: rotate(180deg);
+	width: auto;
+	height: auto;
+	filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
 }
 
 .MyCard {
-    width: auto;
-    height: auto;
+	width: auto;
+	height: auto;
+	filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
 }
 
 .EnemyTrail,
 .MyTrail {
-    width: 100%;
-    height: 50%;
-    display: flex;
+	width: 100%;
+	height: 50%;
+	display: flex;
 }
 
 .trail {
-    position: relative;
-    height: 100%;
-    width: 100%;
-    transition: 0.09s all ease-in-out;
-    display: flex;
-    flex-direction: column;
-    /* background-color: green; */
-    justify-content: space-between;
+	position: relative;
+	height: 100%;
+	width: 100%;
+	transition: 0.15s all cubic-bezier(0.4, 0, 0.2, 1);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 .selectedCard {
-    -webkit-box-shadow: 0px 0px 11px 6px #FFE920; 
-    box-shadow: 0px 0px 11px 6px #FFE920;
+	-webkit-box-shadow: 0px 0px 15px 8px rgba(231, 195, 24, 0.6);
+	box-shadow: 0px 0px 15px 8px rgba(231, 195, 24, 0.6);
+	border-color: rgba(231, 195, 24, 0.4);
 }
 
 .selectedFightCard {
-    -webkit-box-shadow: 0px 0px 11px 6px #63ff20; 
-    box-shadow: 0px 0px 11px 6px #63ff20;
+	-webkit-box-shadow: 0px 0px 15px 8px rgba(80, 255, 80, 0.5);
+	box-shadow: 0px 0px 15px 8px rgba(80, 255, 80, 0.5);
 }
 
 .selectedAgroCard:hover {
-    -webkit-box-shadow: 0px 0px 11px 6px #ff2020; 
-    box-shadow: 0px 0px 11px 6px #ff2020;
+	-webkit-box-shadow: 0px 0px 15px 8px rgba(255, 50, 50, 0.5);
+	box-shadow: 0px 0px 15px 8px rgba(255, 50, 50, 0.5);
 }
 
 .dragme {
-    position: relative;
-    width: 270px;
-    height: 203px;
-    cursor: move;
+	position: relative;
+	width: 270px;
+	height: 203px;
+	cursor: move;
 }
 
 .trail:hover {
-    background-color: #999999;
+	background-color: rgba(231, 195, 24, 0.06);
+	border-color: rgba(231, 195, 24, 0.15);
 }
 
 .undertray {
-    background: #878787;
-    height: 100%;
+	background: linear-gradient(180deg, rgba(30, 30, 53, 0.6), rgba(22, 22, 40, 0.6));
+	height: 100%;
 }
 
 .CardTrail {
-    width: 100%;
-    height: 80%;
-    display: flex;
-    /* margin-left: auto; */
-    /* margin-right: auto; */
-    /* position: relative; */
-    background-size: contain;
-    object-fit: contain;
-    flex: 1;
-    transition: 1s opacity ease-in-out;
-    opacity: 1;
+	width: 100%;
+	height: 80%;
+	display: flex;
+	background-size: contain;
+	object-fit: contain;
+	flex: 1;
+	transition: 1s opacity ease-in-out;
+	opacity: 1;
 }
 
 .cardRemove {
-    opacity: 0 !important;
+	opacity: 0 !important;
 }
 
 .changeTurn {
-    width: 7vh;
-    height: 7vh;
-    background-color: red;
-    position: absolute;
-    /* z-index: 10000; */
-    top: 50%;
-    transform: translate(-43px, -50%);
-    border-radius: 30%;
-    animation: changeColor 2s infinite;
-    transition: 0.2s all ease-in-out;
+	width: 7vh;
+	height: 7vh;
+	background: linear-gradient(135deg, #e7c318, #b8960e);
+	position: absolute;
+	top: 50%;
+	transform: translate(-43px, -50%);
+	border-radius: 30%;
+	animation: changeColor 2s infinite;
+	transition: 0.3s all cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 0 20px rgba(231, 195, 24, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .changeTurn:hover {
-    filter: grayscale(1);
-    cursor: pointer;
+	filter: brightness(1.2);
+	cursor: pointer;
+	transform: translate(-43px, -50%) scale(1.1);
+	box-shadow: 0 0 30px rgba(231, 195, 24, 0.6);
 }
 
 .changeTurn img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 @keyframes changeColor {
-    0% {
-        background-color: #E7C318;
-    }
-    50% {
-        background-color: #f59a23;
-    }
-    100% {
-        background-color: #E7C318;
-    }
+	0% {
+		background: linear-gradient(135deg, #e7c318, #b8960e);
+		box-shadow: 0 0 20px rgba(231, 195, 24, 0.4);
+	}
+	50% {
+		background: linear-gradient(135deg, #f5d94e, #e7c318);
+		box-shadow: 0 0 30px rgba(231, 195, 24, 0.6);
+	}
+	100% {
+		background: linear-gradient(135deg, #e7c318, #b8960e);
+		box-shadow: 0 0 20px rgba(231, 195, 24, 0.4);
+	}
 }
 
 .titleRightContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: barlow-eb;
-    font-weight: bold;
-    Color: White;
-    font-size: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: barlow-eb;
+	font-weight: bold;
+	color: #e0e0e0;
+	font-size: 32px;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+	letter-spacing: 1px;
 }
 
 .EnemyEnergy,
 .MyEnergy {
-    height: 100%;
-    width: 50%;
-    padding: 5% 10% 5% 10%
+	height: 100%;
+	width: 50%;
+	padding: 5% 10% 5% 10%;
 }
 
 .EnergyFull,
 .EnergyEmpty {
-    height: 8%;
-    Width: 100%;
-    margin: 5% 0 5% 0;
+	height: 8%;
+	width: 100%;
+	margin: 5% 0 5% 0;
+	border-radius: 4px;
+	transition: all 0.3s ease;
 }
 
 .EnergyFull {
-    background: #E7C318;
+	background: linear-gradient(90deg, #e7c318, #f5d94e);
+	box-shadow: 0 0 10px rgba(231, 195, 24, 0.4);
 }
 
 .EnergyEmpty {
-    background: #C4C4C4;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .EnemyHp,
 .MyHp {
-    height: 100%;
-    width: 50%;
-    padding: 5% 10% 5% 10%;
+	height: 100%;
+	width: 50%;
+	padding: 5% 10% 5% 10%;
 }
 
 .MyHpBar,
 .EnemyHpBar {
-    background: #DA272A;
-    height: 100%;
-    width: 100%;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    position: absolute;
-    bottom: 0;
-    transition: 1s all linear;
+	background: linear-gradient(90deg, #da272a, #ff4444);
+	height: 100%;
+	width: 100%;
+	border-radius: 12px;
+	display: flex;
+	justify-content: center;
+	position: absolute;
+	bottom: 0;
+	transition: 1s all linear;
+	box-shadow: 0 0 10px rgba(218, 39, 42, 0.3);
 }
 
 .MaxHp {
-    background: #C4C4C4;
-    height: 100%;
-    width: 100%;
-    border-radius: 12px;
-    position: relative;
+	background: rgba(255, 255, 255, 0.1);
+	height: 100%;
+	width: 100%;
+	border-radius: 12px;
+	position: relative;
+	border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .MyHpTxt,
 .EnemyHpTxt {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    height: 100%;
-    font-weight: bold;
-    Color: White;
-    font-family: barlow-eb;
-    font-size: 48px;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: 100%;
+	font-weight: bold;
+	color: #e0e0e0;
+	font-family: barlow-eb;
+	font-size: 48px;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .MaxHpCard {
-    background: #C4C4C4;
-    /* height: 10%; */
-    /* width: 80%; */
-    border-radius: 12px;
-    position: relative;
-    /* margin-top: -10%; */
-    /* margin-left: auto; */
-    /* margin-right: auto; */
-    display: flex;
-    min-height: 2vh;
-    flex: 1;
-    max-height: 2vh;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	position: relative;
+	display: flex;
+	min-height: 2vh;
+	flex: 1;
+	max-height: 2vh;
+	border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .HpCard {
-    background: #DA272A;
-    height: 100%;
-    width: 100%;
-    border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    position: absolute;
-    bottom: 10;
-    left: 0;    
-    transition: 1s all linear;
+	background: linear-gradient(90deg, #da272a, #ff4444);
+	height: 100%;
+	width: 100%;
+	border-radius: 4px;
+	display: flex;
+	justify-content: center;
+	position: absolute;
+	bottom: 10;
+	left: 0;
+	transition: 1s all linear;
+	box-shadow: 0 0 8px rgba(218, 39, 42, 0.3);
 }
 
 .turnDiv {
-    width: 100%;
-    background-color: #E7C318;
-    text-align: center;
+	width: 100%;
+	background: linear-gradient(90deg, #b8960e, #e7c318, #b8960e);
+	text-align: center;
+	color: #0a0a1a;
+	font-family: barlow-eb;
+	font-weight: bold;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+	box-shadow: 0 0 15px rgba(231, 195, 24, 0.3);
 }
 
 .noMana {
-    filter: grayscale(1);
+	filter: grayscale(1) brightness(0.6);
 }
 
-
 .curveContainer {
-    display: flex;
-    flex-direction: row;
-    position: absolute;
-    z-index: 100;
-    left: 50%;
-    bottom: 0;
-    transform: translate(-50%, 0) scale(0.7);
-    transition: 0.2s all ease-in-out;
+	display: flex;
+	flex-direction: row;
+	position: absolute;
+	z-index: 100;
+	left: 50%;
+	bottom: 0;
+	transform: translate(-50%, 0) scale(0.7);
+	transition: 0.3s all cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .curveContainer:hover {
-    transform: translate(-50%, -25%) scale(1.1);
+	transform: translate(-50%, -25%) scale(1.1);
 }
 
 .curveCard {
-    height: 200px;
-    width: auto;
-    margin: 5px;
+	height: 200px;
+	width: auto;
+	margin: 5px;
+	transition: 0.3s all cubic-bezier(0.4, 0, 0.2, 1);
+	filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 .curveCard:hover {
-    transform: scale(2);
-    cursor: pointer;
+	transform: scale(2);
+	cursor: pointer;
+	filter: drop-shadow(0 0 15px rgba(231, 195, 24, 0.4));
 }

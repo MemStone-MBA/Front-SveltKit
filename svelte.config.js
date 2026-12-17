@@ -1,9 +1,8 @@
 import adapter from '@sveltejs/adapter-auto';
 import preprocess from 'svelte-preprocess';
-import {SocketServer,  sockets} from './modules/socket.js'
+import { SocketServer, sockets } from './modules/socket.js';
 import { config } from 'dotenv';
 import replace from '@rollup/plugin-replace';
-
 
 /** @type {import('@sveltejs/kit').Config} */
 const configs = {
@@ -18,28 +17,26 @@ const configs = {
 				{
 					name: 'sveltekit-socket-io',
 					configureServer(server) {
-
-						SocketServer(server)
+						SocketServer(server);
 						//SocketIoPart
 
-						console.log('SocketIO injected');
+						console.log('SocketIO injected', server);
 					}
 				},
 				replace({
 					process: JSON.stringify({
 						env: {
-							...config().parsed,
+							...config().parsed
 						}
-					}),
-				}),
-				
+					})
+				})
 			],
 
 			server: {
 				fs: {
-					allow: ['..'],
-				},
-			},
+					allow: ['..']
+				}
+			}
 		}
 	}
 };
